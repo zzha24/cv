@@ -170,3 +170,26 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .project-body>p:not(.project-number){font-size:7.2pt;line-height:1.5;min-height:0}
   .project-number{font-size:6.8pt;margin-bottom:1mm}
 }
+
+/* 奇数个作品时，最后一张卡片通栏，避免落单 */
+.projects-grid .project-card:last-child:nth-child(odd){grid-column:1/-1}
+.projects-grid .project-card:last-child:nth-child(odd) .project-image{height:360px}
+@media(max-width:900px){.projects-grid .project-card:last-child:nth-child(odd) .project-image{height:280px}}
+/* 通栏卡片按版面原始比例展示，避免裁掉版头与页脚 */
+.projects-grid .project-card:last-child:nth-child(odd) .project-image{height:auto;aspect-ratio:16/10}
+
+@media print{
+  .projects-grid .project-card:last-child:nth-child(odd){grid-column:auto}
+  .projects-grid .project-card:last-child:nth-child(odd) .project-image{aspect-ratio:auto;height:20mm}
+  .project-image{height:20mm}
+}
+
+@media print{
+  .projects-grid{grid-template-columns:repeat(3,1fr);gap:4mm}
+  .project-image{height:19mm}
+  .projects-grid .project-card:last-child:nth-child(odd) .project-image{height:19mm}
+  h1{font-size:19pt;margin-bottom:2mm}
+  .hero{padding:0 0 2mm}
+  .skill-row{padding:1.2mm 0}
+  .section{padding:2mm 0}
+}

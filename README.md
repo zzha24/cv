@@ -11,6 +11,7 @@
 | --- | --- |
 | `index.html` | 首页：首屏、精选作品、关于、能力、教育、活动荣誉、联系 |
 | `projects/ink-bamboo.html` | 作品详情：《墨色竹韵》商业人像 |
+| `projects/porcelain.html` | 作品详情：《瓷韵》商业人像 · 釉色三组 |
 | `projects/street-life.html` | 作品详情：《市井烟火》新闻摄影 |
 | `projects/field-study.html` | 作品详情：外景采风 · 藏区文化观察 |
 | `projects/campus-dispatch.html` | 作品详情：校园纪实版面（四期编辑 + 一期摄影） |
