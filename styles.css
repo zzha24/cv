@@ -26,3 +26,101 @@
 .system-blocks i:nth-child(3){background:#2f78b7}
 .image-mobile{background:#3f82a8}
 .mobile-screen{background:#e0f1fa;border-color:#245a7d}
+
+/* =========================================================
+   可访问性 / 无 JS 兜底 / 收尾联系区块 / 打印样式
+   ========================================================= */
+img{display:block;max-width:100%}
+.skip-link{position:fixed;top:10px;left:10px;z-index:100;transform:translateY(-200%);background:var(--ink);color:var(--white);padding:11px 16px;text-decoration:none;font:12px var(--mono);transition:transform .2s ease}
+.skip-link:focus{transform:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html:not(.js) .reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+.theme-toggle[aria-pressed="true"]{background:rgba(23,50,71,.06)}
+
+/* 联系区块：站点收尾的强调色块 */
+.contact-section{background:var(--accent);color:var(--white);padding:130px 0}
+.contact-section .kicker{color:rgba(255,255,255,.72)}
+.contact-section .contact-content h2{color:var(--white)}
+.contact-section .contact-content em{color:rgba(255,255,255,.72)}
+.contact-section .contact-content>p:not(.kicker){color:rgba(255,255,255,.88)}
+.contact-section .email-link{color:var(--white);border-bottom-color:rgba(255,255,255,.65)}
+.contact-section .email-link:hover{border-bottom-color:var(--white)}
+.contact-section .email-link span{color:rgba(255,255,255,.8)}
+.contact-section .contact-links a,.contact-section .print-link{color:var(--white);border-bottom:1px solid rgba(255,255,255,.55);background:none;border-top:0;border-left:0;border-right:0;padding:0 0 2px;cursor:pointer;font:11px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.contact-section .contact-links a:hover,.contact-section .print-link:hover{border-bottom-color:var(--white)}
+.contact-links{display:flex;gap:24px;margin-top:44px;align-items:center}
+
+@media(max-width:560px){
+  .contact-section{padding:92px 0}
+  .contact-section .contact-content h2{font-size:clamp(40px,12vw,58px)}
+}
+
+/* 打印 / 保存为 PDF：把整站压成一份可投递的简历 */
+@media print{
+  @page{size:A4;margin:12mm 14mm}
+  html,body{background:#fff!important;color:#111!important}
+  body{font-size:9.8pt;line-height:1.5}
+  .site-header,.site-footer,.skip-link,.nav,.nav-toggle,.theme-toggle,
+  .hero-visual,.hero-actions,.hero-meta,.visual-note,.visual-ring,
+  .heading-aside,.project-image,.bar-item,.mono-note,.copy-hint,
+  .contact-links,.print-link{display:none!important}
+  .container{width:100%;max-width:none}
+  .hero{min-height:0;padding:0 0 2.5mm}
+  .hero-inner{display:block}
+  h1{font-size:21pt;line-height:1.15;letter-spacing:-.02em;margin:0 0 3mm}
+  h1 em,h2 span,.contact-content em{color:#111!important}
+  .lead{font-size:8.8pt;color:#333;max-width:none}
+  .section{padding:2.4mm 0}
+  .section-heading{margin-bottom:2.2mm}
+  .section-heading h2,.contact-content h2{font-size:11.5pt;line-height:1.25;letter-spacing:-.01em}
+  .kicker{font-size:8pt;margin-bottom:1.5mm;color:#333!important}
+  .about-grid{grid-template-columns:1.4fr .6fr;gap:7mm}
+  .about-intro,.about-intro p:last-child{font-size:8.8pt;line-height:1.6;color:#222}
+  .stats{grid-template-columns:repeat(3,max-content);gap:11mm}
+  .stats strong{font-size:11.5pt}
+  .stats span{font-size:7.5pt;line-height:1.35}
+  .stats span,.timeline-item p,.project-body>p:not(.project-number){font-size:8.5pt;color:#444}
+  .section-dark,.contact-section,.section-projects{background:none!important;color:#111!important}
+  .section-dark .kicker,.section-dark .section-heading h2 span,.skill-row>span,.bar-item b{color:#111!important}
+  .skill-row{border-top:1px solid #d5d5d5!important;padding:1.5mm 0;break-inside:avoid}
+  .skill-row strong{font-size:9.5pt}
+  .skill-row p{font-size:8pt;margin-top:1px;color:#444}
+  .skills-layout{grid-template-columns:1fr;gap:0}
+  .timeline-item{padding:2mm 0;grid-template-columns:36mm 1fr;gap:5mm;break-inside:avoid}
+  .timeline-item h3{font-size:9.8pt;margin-bottom:1mm}
+  .timeline-tags span,.project-tags span{border-color:#bbb;color:#444;font-size:6.5pt;padding:1px 4px}
+  .projects-grid{grid-template-columns:repeat(3,1fr);gap:4mm;break-inside:avoid}
+  .section-projects{break-inside:avoid}
+  .project-card{box-shadow:none;border:1px solid #ddd;transform:none;break-inside:avoid}
+  .project-body{padding:2.4mm}
+  .project-body h3{font-size:9pt}
+  .contact-section{break-inside:avoid;padding:4mm 0}
+  .contact-section h2{color:#111!important}
+  .contact-section .contact-content>p:not(.kicker){color:#444;font-size:8.5pt;margin:1.5mm 0}
+  .contact-section .email-link{color:#111;border-bottom-color:#111;padding:2mm 0;font-size:9pt}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  a{color:#111!important;text-decoration:none}
+}
+
+/* 首屏联系方式（屏幕与打印共用） */
+.hero-contact{display:flex;align-items:center;gap:10px;margin:14px 0 0;font:11px var(--mono);letter-spacing:.02em}
+.hero-contact a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease}
+.hero-contact a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.hero-contact .dot{color:var(--line)}
+@media(max-width:560px){.hero-contact{flex-wrap:wrap;gap:6px 10px;font-size:10px}}
+
+/* 深色主题修正：--white 在深色主题下被复用为深色，导致技能区块文字不可读 */
+.section-dark{color:#f8fcff}
+.dark-theme .section-dark{background:#12304a;color:#edf7fc}
+.dark-theme .section-dark .skill-row p{color:#a9c3d4}
+.dark-theme .section-dark .mono-note{color:#8aa4b5}
+.dark-theme .section-dark .skill-row{border-top-color:rgba(255,255,255,.16)}
+.dark-theme .contact-section{background:#245a7d}
+.dark-theme .contact-section .contact-content>p:not(.kicker){color:rgba(255,255,255,.85)}
+.dark-theme .contact-section .contact-content h2{color:#f8fcff}
+.dark-theme .site-footer{background:#0f2738;color:#a9c3d4}
+.dark-theme .contact-section .email-link,
+.dark-theme .contact-section .email-link span,
+.dark-theme .contact-section .contact-links a,
+.dark-theme .contact-section .print-link{color:#f8fcff}

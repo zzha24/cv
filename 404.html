@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>页面走丢了 — 张金梅</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#eaf4fb;--ink:#173247;--muted:#587080;--line:#c7dce9;--accent:#2f78b7}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-family:'Manrope','PingFang SC','Microsoft YaHei',sans-serif;line-height:1.7;padding:32px}
+    .card{width:min(760px,100%)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:inherit}
+    .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 15px 'DM Mono',monospace}
+    .code{margin:70px 0 0;font:500 clamp(80px,18vw,160px)/1 'DM Mono',monospace;color:var(--accent);letter-spacing:-.06em}
+    h1{margin:8px 0 18px;font-size:clamp(26px,4vw,40px);letter-spacing:-.04em}
+    p{margin:0 0 30px;max-width:460px;color:var(--muted);font-size:15px}
+    .actions{display:flex;gap:22px;flex-wrap:wrap;font:12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+    .actions a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+    .actions a:hover{color:var(--accent);border-color:var(--accent)}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <a class="brand" href="/cv/"><span class="mark">J</span><span>张金梅</span></a>
+    <p class="code">404</p>
+    <h1>这个页面走丢了。</h1>
+    <p>链接可能已经更新或删除了。回到首页可以继续浏览作品与简历。</p>
+    <div class="actions">
+      <a href="/cv/">回到首页 ↗</a>
+      <a href="/cv/#projects">浏览作品</a>
+      <a href="mailto:jinmeizhang@ln.hk">联系我</a>
+    </div>
+  </main>
+</body>
+</html>

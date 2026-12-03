@@ -1,21 +1,78 @@
-交互式个人简历页（示例）
+# 张金梅 · 个人简历站
 
-包含文件：
-- index.html  — 页面主文件
-- styles.css  — 页面样式（响应式、动画、悬停效果）
-- script.js   — 滚动 reveal、移动端菜单、头像倾斜交互
-- assets/profile.svg — 占位头像 SVG
+摄影与艺术科技方向的中文个人简历站，纯静态实现（HTML + CSS + 原生 JS），部署在 GitHub Pages。
 
-分支：feature/resume-page
+- 线上地址：https://zzha24.github.io/cv/
+- 仓库：https://github.com/zzha24/cv
 
-说明与后续操作建议：
-1. 在仓库中查看并预览：将本分支合并到默认分支或在 GitHub Pages 中将发布源设置为该分支以启用页面预览。
-2. 替换头像与联系方式：将 assets/profile.svg 替换为你的真实头像，修改 index.html 中的邮箱/电话/社交链接。
-3. 增强效果：
-   - 若希望更丰富的滚动动画，可引入 AOS、ScrollReveal 等库或基于 IntersectionObserver 扩展更多效果。
-   - 若要添加项目详情弹窗，可在 project-card 上加入点击事件和模态窗口。
-4. 部署：推荐使用 GitHub Pages 或将页面作为主站点的一部分部署到你喜欢的静态托管（Netlify、Vercel 等）。
+## 页面结构
 
-如果你希望我：
-- 把页面部署到 gh-pages 分支并配置 GitHub Pages，我可以继续帮你完成部署步骤；
-- 或者根据你的真实内容（头像、简历文本、项目链接）替换示例数据并美化样式，也可以直接替你修改。
+| 路径 | 说明 |
+| --- | --- |
+| `index.html` | 首页：首屏、关于、能力、教育、精选作品、活动荣誉、联系 |
+| `projects/ink-bamboo.html` | 作品详情：《墨色竹韵》商业人像 |
+| `projects/street-life.html` | 作品详情：《市井烟火》新闻摄影 |
+| `projects/field-study.html` | 作品详情：外景采风 · 藏区文化观察 |
+| `styles.css` | 首页样式（设计变量、响应式、深浅主题、打印样式） |
+| `projects/project-pages.css` | 作品详情页样式 |
+| `script.js` | 主题切换与记忆、滚动动画、移动端菜单、复制邮箱、打印 |
+| `assets/` | 头像、分享卡片图（`og-image.png`）、favicon |
+
+## 本地预览
+
+```bash
+cd cv
+python3 -m http.server 8000
+# 打开 http://localhost:8000
+```
+
+直接双击 `index.html` 也可以，但建议用本地服务器，避免相对路径和字体加载差异。
+
+## 部署（GitHub Pages）
+
+仓库已开启 Pages：`Settings → Pages → Source: Deploy from a branch → main / (root)`。
+每次向 `main` 推送后 1–2 分钟自动重新构建，无需额外操作：
+
+```bash
+git add -A
+git commit -m "更新简历"
+git push origin main
+```
+
+构建状态可在 `Settings → Pages` 查看。仓库根部已放置 `.nojekyll`，让 Pages 跳过 Jekyll 处理，避免带下划线/特殊字符的文件被忽略。
+
+## 内容更新
+
+1. **头像**：替换 `assets/IMG_4680.JPG`，并保持 `index.html` 里 `img` 的 `width`/`height` 为正方形尺寸。
+2. **文字**：`index.html` 中各 `<section>` 按注释顺序对应「关于 / 能力 / 教育 / 作品 / 荣誉 / 联系」。
+3. **邮箱与电话**：出现在三处，需同时修改
+   - `index.html` 首屏 `.hero-contact`
+   - `index.html` 联系区 `data-email` 与 `mailto:` / `tel:`
+   - 作品详情页页脚（如需）
+4. **新增作品**：复制任一 `projects/*.html` 改内容，并在 `index.html` 的 `.projects-grid` 中加卡片、在 `script.js` 的 `projectDetails` 中登记 `data-project`。
+5. **分享卡片图**：改动标题文案后，重新生成 `assets/og-image.png`（1200×630）。
+
+## 导出 PDF 简历
+
+联系区底部的「打印 / 存为 PDF」会调用浏览器打印，打印样式已针对 A4 优化（隐藏导航与装饰、联系方式置顶、约 2 页）：
+
+```bash
+# 或命令行直接生成
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf=cv.pdf "https://zzha24.github.io/cv/"
+```
+
+## 已包含的能力
+
+- 响应式布局（桌面 / 平板 / 手机），移动端折叠菜单
+- 深浅色主题切换，选择写入 `localStorage`，首次访问跟随系统
+- 滚动进入动画（`IntersectionObserver`），无 JS 时内容仍然可见
+- SEO：`description`、`canonical`、Open Graph / Twitter 卡片、`Person` 结构化数据、`sitemap.xml`、`robots.txt`
+- 自定义 404 页
+- 可访问性：跳转主内容链接、键盘可操作卡片、焦点样式、`prefers-reduced-motion` 适配
+
+## 分支说明
+
+- `main`：线上版本，用于 Pages 发布
+- `feature/resume-page`、`gh-pages`：早期迭代分支，仅作历史保留
