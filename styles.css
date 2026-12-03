@@ -124,3 +124,24 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .dark-theme .contact-section .email-link span,
 .dark-theme .contact-section .contact-links a,
 .dark-theme .contact-section .print-link{color:#f8fcff}
+
+/* 作品卡片改为真实链接 + 对比度修正（axe 审计） */
+.project-card{display:block;text-decoration:none;color:inherit}
+.project-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+:root{--muted:#52697a}
+.kicker{color:#25618f}
+.project-number{color:#25618f}
+.project-image>span{color:#fff;background:rgba(15,40,58,.55);padding:2px 8px}
+.timeline-date{color:#25618f}
+.mono-note{color:#a9c3d4}
+
+/* 对比度：联系区（强调色底）与深色主题 */
+.contact-section .kicker{color:#fff}
+.contact-section .contact-content>p:not(.kicker){color:#fff}
+.contact-section .email-link span{color:#fff;opacity:1}
+.dark-theme{--accent:#79b9e4}
+.dark-theme .kicker{color:#a8d4f1}
+.dark-theme .timeline-date{color:#a8d4f1}
+.dark-theme .project-number{color:#25618f}
+.dark-theme .contact-section .kicker{color:#fff}
+.dark-theme .project-card{--muted:#52697a;--line:#c7dce9;--accent:#25618f;color:#173247}

@@ -98,28 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
     revealItems.forEach((element) => element.classList.add('in-view'));
   }
 
-  /* ---------- 作品卡片跳转 ---------- */
-  const projectDetails = {
-    'ink-bamboo': { url: 'projects/ink-bamboo.html' },
-    'street-life': { url: 'projects/street-life.html' },
-    'field-study': { url: 'projects/field-study.html' }
-  };
-
-  const openProject = (card) => {
-    const detail = projectDetails[card.dataset.project];
-    if (detail) window.location.href = detail.url;
-  };
-
-  document.querySelectorAll('.project-card').forEach((card) => {
-    card.addEventListener('click', () => openProject(card));
-    card.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openProject(card);
-      }
-    });
-  });
-
   /* ---------- 复制邮箱 ---------- */
   const copyButton = document.getElementById('copyEmail');
   if (copyButton) {

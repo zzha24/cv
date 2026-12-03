@@ -70,7 +70,7 @@ git push origin main
 - 滚动进入动画（`IntersectionObserver`），无 JS 时内容仍然可见
 - SEO：`description`、`canonical`、Open Graph / Twitter 卡片、`Person` 结构化数据、`sitemap.xml`、`robots.txt`
 - 自定义 404 页
-- 可访问性：跳转主内容链接、键盘可操作卡片、焦点样式、`prefers-reduced-motion` 适配
+- 可访问性：跳转主内容链接、作品卡片为真实 `<a>` 链接、焦点样式、`prefers-reduced-motion` 适配；axe-core 审计在浅色/深色主题下均为 0 violations
 
 ## 分支说明
 
