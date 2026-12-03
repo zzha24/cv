@@ -9,3 +9,55 @@
 .project-nav a{font:12px var(--mono);color:#25618f;text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
 .project-nav a:hover{border-bottom-color:#25618f}
 @media(max-width:640px){.project-nav{width:calc(100% - 36px);gap:12px;font-size:11px}}
+
+/* ---------- 作品页：真实图片、图集、灯箱 ---------- */
+.project-hero{grid-template-columns:1fr .78fr;gap:70px}
+.hero-figure{margin:0;position:relative;overflow:hidden;background:#dbe9f4;box-shadow:18px 18px 0 var(--accent)}
+.hero-figure img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-figure.portrait{aspect-ratio:4/5}
+.hero-figure.landscape{aspect-ratio:3/2}
+
+.gallery{margin-top:110px}
+.gallery-head{margin-bottom:34px}
+.gallery-head h2{font-size:clamp(26px,3.4vw,40px);margin:10px 0 0;letter-spacing:-.04em}
+.gallery-grid{display:grid;gap:18px}
+.gallery-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.gallery-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.gallery-grid.stack{grid-template-columns:1fr;gap:34px}
+.gallery-item{margin:0}
+.gallery-item a{display:block;overflow:hidden;background:#dbe9f4;box-shadow:0 0 0 1px rgba(23,50,71,.08)}
+.gallery-item img{width:100%;height:auto;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.gallery-item a:hover img{transform:scale(1.02)}
+.gallery-item figcaption{font:11px/1.6 var(--mono);color:var(--muted);padding-top:9px}
+.credits{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font:11px/1.9 var(--mono);color:var(--muted)}
+
+.lightbox{width:min(1200px,94vw);max-height:92vh;border:0;padding:0;background:#0f2738;color:#eaf4fb;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lightbox::backdrop{background:rgba(10,25,35,.84);backdrop-filter:blur(3px)}
+.lightbox img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#0f2738}
+.lightbox figcaption{font:11px/1.7 var(--mono);padding:12px 16px;color:#cfe2f0}
+.lightbox-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(15,39,56,.75);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+
+@media(max-width:860px){
+  .project-hero{grid-template-columns:1fr;gap:34px}
+  .gallery-grid.cols-3,.gallery-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .gallery{margin-top:70px}
+}
+@media(max-width:560px){
+  .gallery-grid.cols-3,.gallery-grid.cols-2{grid-template-columns:1fr}
+  .gallery-item figcaption{font-size:10px}
+}
+
+/* 图集统一比例（照片网格），版面类保持原始比例 */
+.gallery-grid.cols-3 .gallery-item a,.gallery-grid.cols-2 .gallery-item a{aspect-ratio:2/3;background:#dbe9f4}
+.gallery-grid.cols-3 .gallery-item img,.gallery-grid.cols-2 .gallery-item img{height:100%;object-fit:cover}
+.detail-grid{padding:64px 0 56px}
+.gallery{margin-top:56px}
+
+/* 灯箱：按图片尺寸收缩，而不是铺满 1200px */
+.lightbox{width:auto;max-width:94vw;padding:0}
+.lightbox figure{margin:0}
+.lightbox img{width:auto;max-width:94vw;max-height:80vh;height:auto;margin:0 auto}
+.lightbox figcaption{padding:12px 18px 14px;font:11px/1.7 var(--mono)}
+.lightbox{width:fit-content}
+.lightbox::backdrop{background:rgba(8,18,26,.94)}
+.lightbox-close{background:rgba(10,20,28,.85);box-shadow:0 0 0 1px rgba(255,255,255,.25)}

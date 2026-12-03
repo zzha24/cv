@@ -13,9 +13,11 @@
 | `projects/ink-bamboo.html` | 作品详情：《墨色竹韵》商业人像 |
 | `projects/street-life.html` | 作品详情：《市井烟火》新闻摄影 |
 | `projects/field-study.html` | 作品详情：外景采风 · 藏区文化观察 |
+| `projects/campus-dispatch.html` | 作品详情：校园纪实版面（四期编辑 + 一期摄影） |
 | `styles.css` | 首页样式（设计变量、响应式、深浅主题、打印样式） |
 | `projects/project-pages.css` | 作品详情页样式 |
 | `script.js` | 主题切换与记忆、滚动动画、移动端菜单、复制邮箱、打印 |
+| `assets/works/` | 作品图片（按项目分目录，每张图有 1600/1200 与 800/640 两个尺寸） |
 | `assets/` | 头像、分享卡片图（`og-image.png`）、favicon |
 
 ## 本地预览
@@ -51,6 +53,14 @@ git push origin main
    - 作品详情页页脚（如需）
 4. **新增作品**：复制任一 `projects/*.html` 改内容，并在 `index.html` 的 `.projects-grid` 中加卡片、在 `script.js` 的 `projectDetails` 中登记 `data-project`。
 5. **分享卡片图**：改动标题文案后，重新生成 `assets/og-image.png`（1200×630）。
+
+## 作品图片规范
+
+- 目录：`assets/works/<项目 slug>/`，文件名用英文小写短横线。
+- 尺寸：版面/跨栏大图 1600px 宽（另存 800px），人像与风光 1200px 宽（另存 640px）。
+- 格式：JPEG，quality 82，progressive，去除 EXIF 精简体积。
+- 首页卡片用 800/640 小图，详情页大图直接用 1600/1200，靠 `srcset` 自动选择。
+- 每张图必须有中文 `alt` 与 `figcaption`；他人拍摄的照片要在 figcaption 或 `.credits` 注明署名。
 
 ## 导出 PDF 简历
 

@@ -145,3 +145,28 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .dark-theme .project-number{color:#25618f}
 .dark-theme .contact-section .kicker{color:#fff}
 .dark-theme .project-card{--muted:#52697a;--line:#c7dce9;--accent:#25618f;color:#173247}
+
+/* ---------- 作品卡片：真实图片（桌面 2×2） ---------- */
+.projects-grid{grid-template-columns:repeat(2,1fr);gap:26px}
+.project-image{height:330px;background:#dbe9f4}
+.project-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.project-card:hover .project-image img,.project-card:focus-visible .project-image img{transform:scale(1.04)}
+@media(max-width:900px){.projects-grid{grid-template-columns:1fr}.project-image{height:270px}}
+
+/* 打印：保留作品缩略图（摄影简历需要看得见作品） */
+@media print{
+  .project-image{display:block!important;height:20mm;background:#eef4fa}
+  .project-image img{width:100%;height:100%;object-fit:cover}
+  .project-image>span{display:none!important}
+  .projects-grid{grid-template-columns:repeat(4,1fr);gap:3mm}
+  .project-card{border:0}
+  .project-body{padding:1.4mm 0 0}
+}
+
+@media print{
+  .project-image{height:22mm}
+  .project-tags{display:none!important}
+  .project-body h3{font-size:8.6pt}
+  .project-body>p:not(.project-number){font-size:7.2pt;line-height:1.5;min-height:0}
+  .project-number{font-size:6.8pt;margin-bottom:1mm}
+}
