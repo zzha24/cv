@@ -560,3 +560,17 @@ a,button,.nav-link,.btn,.project-card,.miffy-link,.email-link,.print-link,.back-
 }
 @media print{.miffy-row{display:none!important}}
 .miffy-link img{width:104px;height:104px}
+
+/* 作品网格只在打印版出现（页面上用米菲入口代替） */
+.screen-hidden{display:none!important}
+#works{scroll-margin-top:110px;padding-top:0}
+.miffy-row-title{font-size:13px}
+@media print{.screen-hidden{display:block!important}}
+
+@media print{
+  .project-card{flex:0 1 calc((100% - 12mm)/5)!important}
+  .projects-grid .project-card:last-child:nth-child(odd) .project-image{height:19mm}
+}
+.miffy-row{padding:40px 0 8px}
+.miffy-row + .section{padding-top:64px}
+.miffy-row-title{color:var(--ink-soft)}
