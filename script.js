@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const applyTheme = (theme) => {
     body.classList.toggle('dark-theme', theme === 'dark');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#183b56' : '#eaf4fb');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#2A2318' : '#FFFDF4');
     themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
     themeToggle.setAttribute('aria-label', theme === 'dark' ? '切换到浅色主题' : '切换到深色主题');
   };

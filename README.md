@@ -5,6 +5,14 @@
 - 线上地址：https://zzha24.github.io/cv/
 - 仓库：https://github.com/zzha24/cv
 
+## 视觉与动效
+
+- 主色：极淡奶油黄 `#FFFDF4`，全站波点底纹（`radial-gradient` 26px 网格）
+- 描边：2–3px 暖棕 `#463A2E` + 硬投影（贴纸感），圆角 20–32px
+- 字体：`Baloo 2`（数字与英文标题）、`ZCOOL KuaiLe`（中文标题）、`Nunito`（正文）
+- 动效：首屏漂浮耳朵/闪烁星星/头像浮动、跑马灯、卡片悬浮抬升、滚动渐入；`prefers-reduced-motion` 下全部关闭
+- 深色模式为「暖夜」：深棕底 + 金黄描边，切换记忆在 `localStorage`
+
 ## 页面结构
 
 | 路径 | 说明 |
