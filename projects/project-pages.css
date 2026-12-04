@@ -178,3 +178,15 @@ h1 span{color:var(--amber)}
   .gallery-item figcaption{color:#444}
   .credits{border:0;background:none;padding:0;color:#444}
 }
+
+/* ===== 米菲贴纸（与首页一致） ===== */
+.mascot{position:absolute;z-index:4;pointer-events:none;display:block}
+.mascot img{display:block;width:100%;height:auto;border-radius:50%;
+  filter:drop-shadow(0 4px 10px rgba(120,95,40,.16))}
+.bunny-lane{position:relative;height:84px;margin:6px 0 0;overflow:hidden}
+.mascot-walk{left:0;bottom:0;width:70px;animation:walk-across 28s linear infinite}
+.mascot-walk img{animation:bunny-hop 1s ease-in-out infinite}
+@keyframes walk-across{0%{transform:translateX(-100px)}100%{transform:translateX(calc(100vw + 100px))}}
+@keyframes bunny-hop{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+@media(max-width:640px){.bunny-lane{height:64px}.mascot-walk{width:54px}}
+@media print{.mascot,.bunny-lane{display:none!important}}

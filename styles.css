@@ -434,3 +434,91 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .lead{font-size:8.2pt}
   .about-intro{font-size:8.2pt}
 }
+
+/* ===== 更淡的底色 ===== */
+:root{
+  --paper:#FFFEF9;
+  --paper-deep:#FFFAEC;
+  --butter:#FDF4D8;
+  --butter-deep:#F9E9BE;
+  --line:#F6EDD6;
+}
+body{background-image:radial-gradient(rgba(214,178,74,.13) 1.5px, transparent 1.6px);background-size:28px 28px}
+
+/* ===== 兔兔角色 ===== */
+.mascot{position:absolute;z-index:4;pointer-events:none}
+.mascot svg{display:block;width:100%;height:auto;overflow:visible}
+.mascot .ear{transform-box:fill-box;transform-origin:50% 100%;animation:ear-wiggle 3.6s ease-in-out infinite}
+.mascot .ear-r{animation-delay:.4s}
+.mascot .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.8s steps(1) infinite}
+.mascot .arm-r{transform-box:view-box;transform-origin:93px 112px}
+
+/* 首屏左侧坐着的小兔 */
+.mascot-sit{left:-6px;bottom:-18px;width:104px}
+.mascot-sit svg{animation:bunny-bob 4s ease-in-out infinite}
+
+/* 联系区挥手的小兔 */
+.mascot-wave{right:16px;bottom:-12px;width:100px}
+.mascot-wave svg{animation:bunny-bob 4.6s ease-in-out infinite}
+.mascot-wave .arm-r{animation:wave 2.4s ease-in-out infinite}
+
+/* 走动的小兔轨道 */
+.bunny-lane{position:relative;height:78px;margin:10px 0 0;overflow:hidden}
+.mascot-walk{left:0;bottom:0;width:66px;animation:walk-across 26s linear infinite}
+.mascot-walk svg{animation:bunny-hop .95s ease-in-out infinite}
+
+@keyframes bunny-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ear-wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes wave{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-22deg)}}
+@keyframes bunny-hop{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+@keyframes walk-across{0%{transform:translateX(-90px)}100%{transform:translateX(calc(100vw + 90px))}}
+
+@media(max-width:640px){
+  .mascot-sit{width:78px;bottom:-12px}
+  .mascot-wave{width:74px;right:8px}
+  .bunny-lane{height:60px}
+  .mascot-walk{width:52px}
+}
+@media print{.mascot,.bunny-lane{display:none!important}}
+
+/* ===== 更淡的底色 + 正常无衬线字体 ===== */
+:root{
+  --paper:#FFFFFC;
+  --paper-deep:#FFFDF6;
+  --butter:#FDF8E8;
+  --butter-deep:#F8EFD6;
+  --line:#F4EEE0;
+  --display:'Manrope','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --body:'Inter','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+}
+body{background-image:radial-gradient(rgba(206,171,72,.10) 1.4px, transparent 1.5px);background-size:30px 30px;font-weight:400}
+h1,h2,h3{letter-spacing:-.015em}
+
+/* ===== 米菲贴纸 ===== */
+.mascot{position:absolute;z-index:4;pointer-events:none}
+.mascot img{display:block;width:100%;height:auto;border-radius:50%;
+  filter:drop-shadow(0 4px 10px rgba(120,95,40,.16))}
+.mascot-sit{left:-10px;bottom:-16px;width:112px;animation:bunny-bob 4.2s ease-in-out infinite}
+.mascot-wave{right:14px;bottom:-14px;width:98px;animation:bunny-bob 5s ease-in-out infinite .4s}
+.mascot-wave img{animation:sticker-tilt 6s ease-in-out infinite}
+.bunny-lane{position:relative;height:84px;margin:6px 0 0;overflow:hidden}
+.mascot-walk{left:0;bottom:0;width:70px;animation:walk-across 28s linear infinite}
+.mascot-walk img{animation:bunny-hop 1s ease-in-out infinite}
+
+@keyframes bunny-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes sticker-tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes bunny-hop{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+@keyframes walk-across{0%{transform:translateX(-100px)}100%{transform:translateX(calc(100vw + 100px))}}
+
+@media(max-width:640px){
+  .mascot-sit{width:84px;bottom:-10px}
+  .mascot-wave{width:78px;right:6px}
+  .bunny-lane{height:64px}
+  .mascot-walk{width:54px}
+}
+@media print{.mascot,.bunny-lane{display:none!important}}
+.mascot-sit{left:calc(50% - 178px);bottom:6px;width:112px}
+@media(max-width:1024px){.mascot-sit{left:calc(50% - 150px);bottom:0;width:96px}}
+@media(max-width:640px){.mascot-sit{left:calc(50% - 120px);width:80px}}
+.contact-card{position:relative}
