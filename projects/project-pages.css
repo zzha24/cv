@@ -190,3 +190,7 @@ h1 span{color:var(--amber)}
 @keyframes bunny-hop{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 @media(max-width:640px){.bunny-lane{height:64px}.mascot-walk{width:54px}}
 @media print{.mascot,.bunny-lane{display:none!important}}
+
+/* ===== 米菲鼠标指针（作品页） ===== */
+html{cursor:url('../assets/cursor/miffy-default.png') 16 6, auto}
+a,button,.back-link,.project-nav a,.gallery-item a,.brand{cursor:url('../assets/cursor/miffy-link.png') 16 6, pointer}
